@@ -2,6 +2,16 @@
 
 Code and data for the paper *Trustworthy AI in numerics: On verification algorithms for neural network-based PDE solvers*, by Emil Haugen, Alexei Stepanenko, and Anders C. Hansen.
 
+## Initial Gauss revision
+
+The six Gauss runs meet the original Table 4 upper bounds using the same
+trained networks. The original Q1 and energy tables are unchanged.
+
+[Revised table](paper/tables/pde_residuals_gauss_initial.md) ·
+[LaTeX input](paper/tables/pde_residuals_gauss_initial.tex) ·
+[Bounds and timings (CSV)](data/artifacts/pde/gauss-initial/comparison.csv) ·
+[Method and reproduction](paper/gauss-initial.md)
+
 ## Install and verify
 
 Requires Python 3.11 or newer. The install commands below read the project and test dependencies from [`pyproject.toml`](pyproject.toml).
@@ -27,10 +37,10 @@ netbounds-paper reproduce --case heat1-displacement-q0 --device cpu --check
 - `verify` checks that the saved numerical results and tables are consistent.
 - `tables --check` checks whether the saved tables are up to date.
 - `tables` recreates the tables from the saved results.
-- `reproduce` reruns one of the 36 calculations. With `--check`, it compares the result with the saved value.
+- `reproduce` reruns one of the 36 original calculations or six Gauss PDE cases. With `--check`, it compares the result with the saved value.
 - PDE calculations require `--allow-full-pde`. 3D initial-data calculations require CUDA and `--allow-large-initial`.
 
-The five outputs are:
+The five original outputs are:
 
 1. initial displacement bounds (Q0 and Q1),
 2. initial displacement gradient bounds (Q0 and Q1),
@@ -64,7 +74,7 @@ src/netbounds/              code for numerics and table generation
 data/catalog.json           list of files used to build the tables
 data/artifacts/             JSON files containing quadrature results
 data/checkpoints/           trained neural-network weights
-paper/tables/               LaTeX tables
+paper/tables/               LaTeX tables and the Gauss Markdown table
 scripts/                    standalone derivative-bound checker and plots
 tests/                      tests 
 ```
