@@ -12,7 +12,11 @@ authors = [{name = "NetBounds authors"}]
 dependencies = ["matplotlib>=3.9", "torch==2.12.0"]
 
 [project.optional-dependencies]
-test = ["pytest>=8"]
+test = ["pytest>=8", "numpy>=1.26"]
+gauss = ["cuda-bindings==13.3.1"]
+
+[tool.setuptools.package-data]
+"netbounds.gauss" = ["transport.cu"]
 
 [project.scripts]
 netbounds-paper = "netbounds.cli:main"
